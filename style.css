@@ -1,0 +1,984 @@
+*{
+    margin:0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    border: none;
+    outline: none;
+    /* font-family:"Poppins","sans-serif"; */
+}
+
+:root{
+    --bg-color:#081b29;
+    --main-color:#00abf0;
+    --text-color:#333;
+    --second-color:#555;
+    --white-color:#fff;
+    --cover-color:linear-gradient(45deg,#00abf0,#006e9a);
+    --pages-color:linear-gradient(90deg,#fff,#ddd);
+    --border:.125rem solid #00abf0;
+    --box-shadow:0 0 .6rem rgba(0,0,0,.2);
+}
+body{
+    display: flex;
+    justify-content:center;
+    align-items:center;
+    min-height: 100vh;
+    background: var(--bg-color);
+    color: var(--text-color);
+    overflow: hidden;
+}
+
+.wrapper{
+    position: relative;
+    width: 66rem;
+    height: 45rem;
+    padding: 2rem;
+    perspective: 250rem;
+    animation: show-animate 2s forwards;
+    /* background: red; */
+}
+
+@keyframes show-animate{
+    0%,
+    30%{
+        opacity: 0;
+        transform: rotate(-20deg);
+    }
+    100%{
+        opacity: 1;
+        transform: rotate(0deg);
+    }
+}
+
+
+.cover{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 50%;
+    height: 100%;
+    background: var(--cover-color);
+    box-shadow: var(--box-shadow);
+    border-top-left-radius: .6rem;
+    border-bottom-left-radius: .6rem;
+    transform-origin: right;
+}
+
+.cover .cover-left{
+    z-index: -1;
+}
+.cover.cover-right{
+    z-index: 100;
+    transition:transform 1s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+.cover.cover-right.turn{
+    transform: rotateY(180deg);
+}
+
+.book{
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    perspective: 250rem;
+}
+
+.book .book-page{
+    position: absolute;
+    width: 50%;
+    height: 100%;
+    background:var(--pages-color);
+    box-shadow: 0 0 .6rem rgba(0,0,0,.1);
+    display: flex;
+    padding: 2rem;
+}
+
+.book-page.page-left{
+    box-shadow: .6rem .6rem .6rem rgba(0,0,0,.1);
+}
+
+.profile-page{
+    /* background: seagreen; */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    
+}
+
+.book-page img{
+    max-width: 180px;
+    border-radius: 50%;
+    border: .25rem solid var(--main-color);
+    margin-bottom: .8rem;
+}
+
+.profile-page h1{
+    font-size: 2.7rem;
+    line-height: 1;
+}
+
+.profile-page h3{
+    font-size: 1.5;
+    color: var(--main-color);
+}
+
+.profile-page .social-media{
+    /* background: red; */
+    margin: .6rem 0 .8rem;
+}
+
+.profile-page .social-media a{
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    background: transparent;
+    border: var(--border);
+    border-radius: 50%;
+    font-size: 1.3rem;
+    color: var(--main-color);
+    margin: 0 .2rem;
+    transition: .5s;
+}
+
+.profile-page .social-media a:hover{
+    background: var(--main-color);
+    color: var(--white-color);
+}
+
+.profile-page p{
+    text-align: justify;
+}
+
+.profile-page .btn-box{
+    margin-top: 1.2rem;
+}
+
+.btn{
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 9.5rem;
+    height: 3rem;
+    background: var(--main-color);
+    border: var(--border);
+    border-radius: .3rem;
+    font-size: 1rem;
+    color: var(--white-color);
+    font-weight: 500;
+    margin: 0 1rem;
+}
+
+.btn:hover{
+    background: transparent;
+    color: var(--main-color);
+}
+
+.btn-box .btn:nth-child(2){
+    background: transparent;
+    color: var(--main-color);
+}
+
+.btn-box .btn:nth-child(2):hover{
+    background: var(--main-color);
+    color: var(--white-color);   
+}
+
+.book-page.page-right{
+    position: absolute;
+    right: 0;
+    transform-style: preserve-3d;
+    transform-origin: left;
+    transition:transform 1s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+.book-page.page-right.turn{
+    transform: rotateY(-180deg);
+}
+
+.book-page .page-font,
+.book-page .page-back{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--pages-color);
+    padding: 1.5rem 2rem;
+}
+
+.book-page .page-font{
+    transform: rotateY(0deg) translateZ(1x);
+}
+
+.book-page .page-back{
+    transform: rotateY(180deg) translateZ(1px);
+}
+
+.title{
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.workeduc-box{
+    /* background: red; */
+    border-left: var(--border);
+}
+
+.workeduc-box .workeduc-content{
+    position: relative;
+    /* background: seagreen; */
+    padding-left: 1.6rem;
+    margin-bottom: 1.2rem;
+}
+
+.workeduc-box .workeduc-content::before{
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -0.65rem;
+    width: 1.2rem;
+    height: 1.2rem;
+    background: var(--main-color);
+    border-radius: 50%;
+}
+
+.workeduc-content .year{
+    color: var(--main-color);
+}
+
+.workeduc-content .year i {
+    margin-right: .4rem;
+}
+
+
+.number-page{
+    position: absolute;
+    bottom: 1.2rem;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.nextprev-btn{
+    position: absolute;
+    bottom: .9rem;
+    right: 1.5rem;
+    width: 2rem;
+    height: 2rem;
+    /* background: seagreen; */
+    cursor: pointer;
+    font-size: 2rem;
+    color: var(--second-color); 
+    /* --second-text-color */
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    transition: .5s;
+ }
+
+ .nextprev-btn:hover{
+    color: var(--main-color);
+ }
+
+ .nextprev-btn.back{
+    left: 1.5rem;
+ }
+
+ .services-box{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+ }
+
+ .services-box .services-content{
+    flex: 1 1 10rem;
+    border: var(--border);
+    border-radius: .5rem;
+    padding: .8rem .5rem 1.1rem;
+    text-align: center;
+    transition: .3s ease;
+ }
+
+ .services-box .services-content:hover{
+    box-shadow: var(--box-shadow);
+ }
+
+ .services-content i{
+    font-size: 2.5rem;
+    color: var(--main-color);
+ }
+
+ .services-content h3{
+    font-size: 1.1rem;
+ }
+
+ .services-content p{
+    margin: .2rem 0 .8rem;
+ }
+
+ .services-content .btn{
+    width: 8rem;
+    height: 2.5rem;
+ }
+
+ .Skill-box{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+ }
+
+ .Skill-box .Skill-content{
+    /* background: red; */
+    flex: 1 1 20rem;
+ }
+
+ .Skill-content h3{
+    font-size: 1.3rem;
+    line-height: 1;
+    margin-bottom: .6rem;
+ }
+
+ .Skill-content .content{
+    display: flex;
+    flex-wrap: wrap;
+    gap: .8rem;
+ }
+
+.Skill-content .content span{
+    display:  inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 6rem;
+    height: 5rem;
+    border: var(--border);
+    border-radius: .3rem;
+    transition: .3s ease;
+}
+
+.Skill-content .content span:hover{
+    box-shadow: var(--box-shadow);
+}
+
+.Skill-content .content span i{
+    font-size: 3rem;
+    color: var(--main-color);
+}
+
+.portfolio-box .img-box{ 
+    display: flex;
+    width: 100%;
+    height: 15rem;
+    /* background: red; */
+    border: var(--border);
+    border-radius: .5rem;
+    overflow: hidden;
+}
+
+.portfolio-box .img-box img{
+    width: 100%;
+    object-fit: cover;
+    transition: .5s ease;
+}
+
+.portfolio-box .img-box:hover img{
+    transform: scale(1.1);
+}
+
+.portfolio-box .info-box{
+    margin: 1rem 0 1.5rem;
+}
+
+.portfolio-box .info-box .info-title{
+    /* background: seagreen;   */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.portfolio-box .info-box .info-title h3{
+    font-size: 1.3rem;
+}
+
+.portfolio-box .info-box .info-title a{
+    display: flex;
+    align-items: center;
+    color: var(--main-color);
+}
+
+.portfolio-box .info-box .info-title a i {
+    margin-left: .3rem;
+}
+
+.portfolio-box .info-box p:nth-of-type(1){
+    font-weight: 600;
+}
+
+.portfolio-box .btn-box{
+    display: flex;
+    justify-content: center;
+}
+
+.portfolio-box .btn-box .btn{
+    margin: 0 1.15rem;
+}
+
+.contact-box .field{
+    width: 100%;
+    background: transparent;
+    border: var(--border);
+    border-radius: .3rem;
+    padding: .8rem;
+    font-size: 1rem;
+    color: var(--text-color);
+    margin-bottom: 1.5rem;
+}
+
+.contact-box{
+    text-align: center;
+}
+
+.contact-box .filed::placeholder{
+    color: var(--text-color);
+}
+
+.contact-box textarea{
+    resize: none;
+    height: 15rem;
+}
+
+.contact-box .btn{
+    cursor: pointer;
+}
+
+.back-profile{
+    position: absolute;
+    bottom: 1.2rem;
+    right: 2rem;
+    width: 2rem;
+    height: 2rem;
+    background: transparent;
+    border: var(--border);
+    border-radius: .3rem;
+    font-size: 1.1rem;
+    color: var(--main-color);
+    display: inline-flex;
+    align-items: center;
+    align-items: center;
+    transition: .5s;
+}
+
+.back-profile:hover{
+    background: var(--main-color);
+    color: var(--white-color);
+}
+
+.back-profile p{
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%) scale(.5);
+    font-size: 1rem;
+    color: var(--main-color);
+    opacity: 0;
+    transition: .5s;
+}
+
+.back-profile:hover p{
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+    top: -1.8rem;
+}
+
+/* Media Queries for Responsiveness */
+@media (max-width: 1000px) {
+    /* Adjustments for a more tablet-sized screen */
+    .wrapper {
+        width: 90%; /* Use a percentage of the viewport width */
+        max-width: 60rem; /* Set a maximum width */
+        height: 60vh; /* Use viewport height to ensure it fits vertically */
+        min-height: 40rem; /* Minimum height to prevent it from becoming too small */
+        padding: 1rem;
+    }
+
+    .book .book-page {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Adjustments for typical mobile screens */
+    .wrapper {
+        height: 80vh; /* Make the book taller on mobile to use more screen space */
+        min-height: 35rem;
+    }
+
+    .profile-page h1 {
+        font-size: 2rem;
+    }
+
+    .profile-page h3 {
+        font-size: 1.2rem;
+    }
+
+    .profile-page p {
+        font-size: 0.9rem;
+    }
+
+    .btn {
+        width: 8rem;
+        height: 2.5rem;
+        font-size: 0.9rem;
+        margin: 0 0.5rem;
+    }
+    
+    .profile-page .btn-box {
+        display: flex; /* Ensure buttons stack or wrap nicely if needed */
+        flex-direction: column;
+        gap: 0.5rem;
+        margin-top: 1rem;
+    }
+
+    /* Adjust page-specific content for better mobile readability */
+    .workeduc-content p, .services-content p {
+        font-size: 0.85rem;
+    }
+
+    .workeduc-box {
+        margin-top: 0.5rem;
+    }
+
+    .workeduc-box .workeduc-content {
+        margin-bottom: 0.8rem;
+    }
+    
+    /* Make service and skill boxes wrap more flexibly */
+    .services-box {
+        gap: 0.8rem;
+        justify-content: center;
+    }
+
+    .services-box .services-content {
+        flex: 1 1 45%; /* Two services per row on small screen */
+        padding: 0.5rem;
+    }
+
+    .Skill-box .Skill-content {
+        flex: 1 1 100%; /* Skills should stack vertically */
+    }
+    
+    .Skill-content .content {
+        justify-content: center;
+    }
+
+    .Skill-content .content span {
+        width: 5rem;
+        height: 4.5rem;
+        font-size: 0.75rem;
+    }
+
+    .Skill-content .content span i {
+        font-size: 2.5rem;
+    }
+
+    .contact-box textarea {
+        height: 10rem; /* Reduce textarea height */
+    }
+
+    .number-page, .nextprev-btn, .back-profile {
+        bottom: 0.5rem; /* Move controls higher */
+    }
+}
+
+/* Styling for Full-Screen Background Images on Page Backs */
+.book-page .page-back {
+    /* Apply base background properties to all page backs */
+    background-size: cover; /* Ensures the image covers the entire element */
+    background-position: center; /* Centers the image */
+    background-repeat: no-repeat; /* Prevents tiling of the image */
+    padding: 1.5rem 2rem; /* Keep the existing padding */
+
+    /* Ensure text is readable over the image */
+    color: var(--white-color); /* Change text color for better contrast */
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5); /* Add shadow for readability */
+    background-color: rgba(0, 0, 0, 0.4); /* Add a subtle dark overlay */
+    background-blend-mode: overlay; /* Blend the overlay with the image */
+}
+
+/* Specific image for the back of page 1 (Education) */
+#turn-1 .page-back {
+    background-image: url('https://images.pexels.com/photos/1444442/pexels-photo-1444442.jpeg?cs=srgb&dl=pexels-vireshstudio-1444442.jpg&fm=jpg'); /* REPLACE with your actual image file path */
+}
+
+
+
+/* Specific image for the back of page 2 (My Skill) */
+#turn-2 .page-back {
+    background-image: url('https://images.pexels.com/photos/1444442/pexels-photo-1444442.jpeg?cs=srgb&dl=pexels-vireshstudio-1444442.jpg&fm=jpg'); /* REPLACE with your actual image file path */
+}
+
+/* Specific image for the back of page 3 (Contact Me!) */
+#turn-3 .page-back {
+    background-image: url('https://images.pexels.com/photos/1444442/pexels-photo-1444442.jpeg?cs=srgb&dl=pexels-vireshstudio-1444442.jpg&fm=jpg'); /* REPLACE with your actual image file path */
+}
+
+
+
+/* Adjust colors for elements within the page-back for better contrast */
+#turn-1 .page-back .workeduc-content .year,
+#turn-2 .page-back .Skill-content .content span i,
+#turn-3 .page-back .contact-box .field {
+    color: var(--white-color); /* Or a lighter main-color for visibility */
+}
+
+#turn-3 .page-back .contact-box .field {
+    border-color: var(--white-color); /* Change border color of form fields */
+}
+
+/* Ensure form fields placeholder text is visible */
+#turn-3 .page-back .contact-box .field::placeholder {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Keep these properties to enable scrolling INSIDE the page */
+.book-page .page-font,
+.book-page .page-back {
+    overflow-y: auto; /* IMPORTANT: Allows vertical scrolling when content is too long */
+    overflow-x: hidden; /* Prevents horizontal scrolling */
+}
+.book-page .page-back {
+    /* ... other properties ... */
+    background-size: cover;      /* THIS is what contains the image */
+    background-position: center; 
+    background-repeat: no-repeat;
+    /* ... other properties ... */
+    
+    overflow-y: auto; /* Make sure this is present to allow content scroll */
+    overflow-x: hidden;
+}
+@media (max-width: 768px) {
+    /* ... existing mobile styles ... */
+
+    /* Force the profile image to stay contained */
+    .book-page img {
+        max-width: 120px; /* Reduce image size further on small screens */
+    }
+    
+    /* Adjustments for general text size and spacing */
+    .title {
+        font-size: 1.5rem; /* Smaller title font */
+        margin-bottom: 0.8rem;
+    }
+
+    /* Tweak Work/Education content to use less vertical space */
+    .workeduc-box .workeduc-content {
+        padding-left: 1.2rem; /* Reduce left padding */
+    }
+
+    /* Reduce icon size for Services and Skills */
+    .services-content i,
+    .Skill-content .content span i {
+        font-size: 2rem;
+    }
+
+    /* Ensure portfolio image box doesn't take up too much vertical space */
+    .portfolio-box .img-box {
+        height: 10rem;
+    }
+
+    /* Ensure all text within the page can wrap and is readable */
+    .workeduc-content p, 
+    .services-content p, 
+    .portfolio-box .info-box p {
+        word-wrap: break-word; /* Breaks long words to prevent horizontal overflow */
+        hyphens: auto; /* Optional: helps with text justification */
+    }
+    
+    /* Force form fields to respect the page width */
+    .contact-box .field {
+        width: 100%;
+        box-sizing: border-box; /* Crucial: Ensures padding and border are included in the element's total width */
+    }
+}
+.book-page .page-font,
+.book-page .page-back {
+    position: absolute; /* Keep existing position */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* REMOVE: overflow-y: auto; and overflow-x: hidden; */
+    padding: 1.5rem 2rem; /* Keep this to pad the button area */
+}
+/* Update button and page number positioning (KEEP existing rules for position: absolute) */
+
+.number-page {
+    position: absolute;
+    bottom: 1.2rem; /* Will be outside the scrollable area */
+    /* ... rest of existing styles ... */
+}
+
+.nextprev-btn {
+    position: absolute;
+    bottom: .9rem; /* Will be outside the scrollable area */
+    /* ... rest of existing styles ... */
+}
+
+.back-profile {
+    position: absolute;
+    bottom: 1.2rem; /* Will be outside the scrollable area */
+    /* ... rest of existing styles ... */
+}.page-content-wrapper {
+    /* Calculate the height: 100% minus space for title and buttons */
+    /* The title is ~1rem margin, and buttons are ~2rem height + ~1rem bottom margin/padding */
+    height: calc(100% - 5.5rem); /* Adjust 6rem as needed for your specific layout */
+    overflow-y: auto;
+    overflow-x: hidden;
+    margin-top: 1rem; /* Space below the title */
+    margin-bottom: 1rem; /* Space above the buttons */
+}
+
+
+
+/* Change this block in your style.css */
+.book-page .page-font,
+.book-page .page-back{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    
+    /* CHANGE: background: var(--pages-color); ko hata kar yeh lagaye */
+    background-color: var(--pages-color); /* Sirf solid color ya fallback rakhiye */
+    
+    padding: 1.5rem 2rem;
+    
+    /* Nayi properties jinko har image page par lagana hai */
+    background-size: cover; /* Lagaiye taaki image hamesha cover ho */
+    background-position: center;
+    background-repeat: no-repeat;
+}/* Styling for Full-Screen Background Images on ALL inner pages */
+.book-page .page-font,
+.book-page .page-back {
+    /* Base background properties for all pages with images (Already set in the previous block) */
+    
+    /* Overlay for Contrast (Crucial for readability) */
+    color: var(--white-color) !important; /* Make ALL text white */
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7); /* Add shadow for better contrast */
+    
+    /* Blend the image with a solid dark color for the overlay effect */
+    background-color: rgba(0, 0, 0, 0.4); 
+    background-blend-mode: overlay; 
+}
+
+/* Ensure form fields, buttons, and icons are also styled for dark backgrounds */
+.contact-box .field {
+    border-color: rgba(255, 255, 255, 0.5); /* Lighter border for form fields */
+    color: var(--white-color);
+}
+
+.contact-box .field::placeholder {
+    color: rgba(255, 255, 255, 0.7); /* Visible placeholder text */
+}
+
+/* Ensure the timeline circles and icons are bright */
+.workeduc-box .workeduc-content::before, /* Timeline dots */
+.workeduc-content .year,
+.services-content i,
+.Skill-content .content span i,
+.portfolio-box .info-title a {
+    color: var(--main-color) !important; /* Keep the main color for highlight elements */
+    text-shadow: none; /* Remove text shadow from icons/highlights */
+}
+
+.workeduc-box {
+    border-left-color: var(--main-color); /* Brighten the vertical timeline line */
+}
+
+/* =====================================
+   Specific Image Assignment (Replace URLs)
+   ===================================== */
+
+/* Page 1: Work Experience (Front) */
+#turn-1 .page-font { 
+    background-image: url('https://www.shaadidukaan.com/vogue/wp-content/uploads/2020/01/Wedding-Ink.jpg'); 
+}
+
+/* Page 1: Education (Back) */
+#turn-1 .page-back { 
+    background-image: url('https://img.freepik.com/free-photo/wedding-ritual-putting-ring-finger-india_8353-10048.jpg?semt=ais_hybrid&w=740&q=80'); 
+}
+
+/* Page 2: My Services (Front) */
+#turn-2 .page-font { 
+    background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTzZg9yKSUy0oKJsxJZblexdfoMYhwUAtY2yA&shttps://couplestory.in/wp-content/uploads/2024/08/engagement-1.jpg'); 
+}
+
+/* Page 2: My Skill (Back) */
+#turn-2 .page-back { 
+    background-image: url('https://sidphoto.in/wp-content/uploads/2023/05/SID9446.jpg'); 
+}
+
+/* Page 3: Latest Project (Front) */
+#turn-3 .page-font { 
+    background-image: url('https://5.imimg.com/data5/SELLER/Default/2021/2/AT/ZJ/NT/121338197/engagement-photoshoot-service.jpg'); 
+}
+
+/* Page 3: Contact Me! (Back) */
+#turn-3 .page-back { 
+    background-image: url('https://www.shaadidukaan.com/vogue/wp-content/uploads/2020/01/Wedding-Ink.jpg'); 
+}
+
+/* =======================================================
+   Page-Left (Profile Page) Par Background Image Lagana
+   ======================================================= */
+.book-page.page-left {
+    /* Image Properties */
+    background-image: url('https://images.pexels.com/photos/1444442/pexels-photo-1444442.jpeg?cs=srgb&dl=pexels-vireshstudio-1444442.jpg&fm=jpg'); /* <--- Yahan apni image URL daalein */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    /* Contrast aur Overlay */
+    background-color: rgba(0, 0, 0, 0.4); /* Dark Overlay */
+    background-blend-mode: overlay;
+    
+    /* Text Color Adjustments */
+    color: var(--white-color) !important; /* Text ko white karein */
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+/* Profile page ke andar ke elements ka color change karein */
+.profile-page h1,
+.profile-page h3,
+.profile-page p {
+    color: var(--white-color) !important;
+}
+
+/* Social Media Icons aur Buttons ka color dark background ke liye adjust karein */
+.profile-page .social-media a,
+.profile-page .btn-box .btn:nth-child(2) {
+    border-color: var(--main-color); /* Border ko visible rakhe */
+    color: var(--main-color) !important;
+}
+
+.profile-page .social-media a:hover {
+    background: var(--main-color);
+    color: var(--white-color);
+}
+
+
+/* 1. Body Background: Full Image with Blur */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    
+    /* Image Properties */
+    /* background-image: url('https://png.pngtree.com/thumb_back/fh260/background/20250205/pngtree-soft-pastel-floral-design-light-blue-background-image_16896113.jpg');  */
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Image ko scroll hone se rokta hai */
+    
+    color: var(--text-color);
+    overflow: hidden;
+}
+
+/* 2. Wrapper (Book Container) ko Semi-Transparent Look dein */
+.wrapper {
+    /* position: relative; */
+    /* ... existing properties ... */
+    
+    /* Semi-Transparent Card Look */
+    background: rgba(255, 255, 255, 0.85); /* 85% opacity white background */
+    backdrop-filter: blur(5px); /* Optional: Background image ko thoda blur karega */
+    border-radius: 1rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    /* padding: 0; */
+}
+
+
+/* Contact Page Specific Layout */
+.contact-box {
+    /* To allow map and form to stack nicely */
+    display: flex;
+    flex-direction: column; 
+    align-items: center; 
+    text-align: center;
+    /* Map and form will take up the full width of the contact-box */
+}
+
+/* Map Container Styling (Half Screen Height) */
+.map-container {
+    width: 100%;
+    /* This makes the map approximately half the height of the content wrapper */
+    height: 45%; 
+    margin-bottom: 1.5rem;
+    border: var(--border);
+    border-radius: .5rem;
+    overflow: hidden; /* Ensures the iframe stays within the border */
+}
+
+.map-container iframe {
+    /* iframe already set to 100% width and height in HTML */
+    border: none;
+}
+
+/* Adjust form to stack buttons properly */
+.contact-box form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Styling for the new Map Link button */
+.contact-box .map-link-btn {
+    /* Style it like the secondary button */
+    background: transparent;
+    color: var(--main-color) !important;
+    border: var(--border);
+    margin-bottom: 1rem;
+}
+
+.contact-box .map-link-btn:hover {
+    background: var(--main-color);
+    color: var(--white-color) !important;
+}
+
+/* Ensure the submit button stays at the bottom */
+.contact-box input[type="submit"] {
+    margin-top: 0.5rem;
+}
+
+/* Mobile Adjustment (if needed for vertical space) */
+@media (max-width: 768px) {
+    .map-container {
+        height: 40%; /* Slightly smaller map on tiny screens */
+        margin-bottom: 1rem;
+    }
+}
+
+/* Existing button container */
+.nextprev-btn{
+    /* ... existing styles like width: 2rem; height: 2rem; ... */
+}
+
+/* NEW: Style for the image inside the button */
+.nextprev-btn .btn-icon{
+    width: 100%; /* Image will fill the 2rem width of the button */
+    height: 100%;
+    object-fit: contain; /* Ensures the image is fully visible */
+}
+
+/* Remove icon color/size from the button's general style */
+.nextprev-btn{
+    /* font-size: 2rem; <--- REMOVE THIS LINE if you use an image */
+    /* color: var(--second-color); <--- REMOVE THIS LINE if you use an image */
+    /* transition: .5s; */
+ }
